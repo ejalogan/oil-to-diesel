@@ -13,8 +13,8 @@ import matplotlib.pyplot as plt
 WEEKS = 8
 
 # 1. Load the data and build the database
-oil = pd.read_csv("data/brent_daily.csv", parse_dates=["Date"])
-fuel = pd.read_csv("data/uk_fuel_weekly.csv", parse_dates=["date"])
+oil = pd.read_csv("brent_daily.csv", parse_dates=["Date"])
+fuel = pd.read_csv("uk_fuel_weekly.csv", parse_dates=["date"])
 con = sqlite3.connect("fuel.db")
 pd.DataFrame({"date": oil.Date.dt.strftime("%Y-%m-%d"), "year": oil.Date.dt.year,
               "price": oil.Price}).to_sql("oil", con, index=False, if_exists="replace")
